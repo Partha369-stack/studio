@@ -17,14 +17,14 @@ export function MachineHeader({
     <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="/" className="flex items-center gap-2 sm:gap-3">
-          <div className="h-10 w-10 sm:h-12 sm:w-12">
+          <div className="h-12 w-12 sm:h-14 sm:w-14">
             <Logo />
           </div>
           <div className="flex flex-col">
             <span className="font-headline text-lg font-bold uppercase tracking-wider text-primary sm:text-xl">
               Black Box
             </span>
-            <span className="hidden text-xs text-muted-foreground sm:block">
+            <span className="hidden font-body text-xs text-muted-foreground sm:block">
               Think Out of Box
             </span>
           </div>
