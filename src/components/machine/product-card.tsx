@@ -26,11 +26,11 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
   const image = PlaceHolderImages.find(p => p.id === product.imageId);
   
   return (
-    <Card className="flex flex-col overflow-hidden border-border bg-card/50 shadow-lg transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-primary/20">
+    <Card className="flex flex-col overflow-hidden border-border bg-card/50 shadow-lg transition-all duration-300 ease-in-out hover:scale-[1.02] hover:shadow-primary/20">
       <CardHeader className="p-0">
-        <div className="relative aspect-video">
+        <div className="relative aspect-[3/4] w-full">
           <Image
-            src={image?.imageUrl ?? 'https://picsum.photos/seed/1/600/400'}
+            src={image?.imageUrl ?? 'https://picsum.photos/seed/1/600/800'}
             alt={product.name}
             fill
             className="object-cover"
@@ -39,11 +39,11 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
           />
         </div>
       </CardHeader>
-      <CardContent className="flex-1 p-3 sm:p-4">
+      <CardContent className="flex flex-1 flex-col p-3 sm:p-4">
         <CardTitle className="mb-1 text-md font-semibold text-white sm:text-lg">{product.name}</CardTitle>
-        <p className="mb-2 text-xs text-muted-foreground sm:mb-4 sm:text-sm">{product.description}</p>
+        <p className="mb-3 text-xs text-muted-foreground sm:text-sm flex-1">{product.description}</p>
         <div className="flex items-center justify-between">
-          <p className="text-lg font-bold text-[#22c55e] sm:text-xl">₹{product.price}</p>
+          <p className="text-xl font-bold text-[#22c55e] sm:text-2xl">₹{product.price}</p>
           <p className="text-xs sm:text-sm text-muted-foreground">Stock: {product.stock}</p>
         </div>
       </CardContent>
@@ -52,16 +52,16 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8 rounded-full"
+            className="h-8 w-8 rounded-full sm:h-9 sm:w-9"
             onClick={() => setQuantity(Math.max(0, quantity - 1))}
           >
             <Minus className="h-4 w-4" />
           </Button>
-          <span className="w-10 text-center text-lg font-medium">{quantity}</span>
+          <span className="w-10 text-center text-lg font-medium sm:text-xl">{quantity}</span>
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8 rounded-full"
+            className="h-8 w-8 rounded-full sm:h-9 sm:w-9"
             onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
           >
             <Plus className="h-4 w-4" />
