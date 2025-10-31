@@ -39,20 +39,20 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
           />
         </div>
       </CardHeader>
-      <CardContent className="flex-1 p-4">
-        <CardTitle className="mb-2 text-lg font-semibold text-white sm:text-xl">{product.name}</CardTitle>
-        <p className="mb-4 text-sm text-muted-foreground">{product.description}</p>
+      <CardContent className="flex-1 p-3 sm:p-4">
+        <CardTitle className="mb-1 text-md font-semibold text-white sm:text-lg">{product.name}</CardTitle>
+        <p className="mb-2 text-xs text-muted-foreground sm:mb-4 sm:text-sm">{product.description}</p>
         <div className="flex items-center justify-between">
-          <p className="text-xl font-bold text-[#22c55e] sm:text-2xl">₹{product.price}</p>
+          <p className="text-lg font-bold text-[#22c55e] sm:text-xl">₹{product.price}</p>
           <p className="text-xs sm:text-sm text-muted-foreground">Stock: {product.stock}</p>
         </div>
       </CardContent>
-      <CardFooter className="flex flex-col items-stretch gap-3 p-3 sm:gap-4 sm:p-4">
+      <CardFooter className="flex flex-col items-stretch gap-2 p-3 sm:gap-3">
         <div className="flex items-center justify-center gap-2 sm:gap-4">
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8 sm:h-auto sm:w-auto"
+            className="h-8 w-8 rounded-full"
             onClick={() => setQuantity(Math.max(0, quantity - 1))}
           >
             <Minus className="h-4 w-4" />
@@ -61,13 +61,13 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8 sm:h-auto sm:w-auto"
+            className="h-8 w-8 rounded-full"
             onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
           >
             <Plus className="h-4 w-4" />
           </Button>
         </div>
-        <Button onClick={handleAddToCart} disabled={quantity === 0} size="sm" className="sm:h-10 sm:px-4 sm:py-2">
+        <Button onClick={handleAddToCart} disabled={quantity === 0} size="sm">
           Add to Cart
         </Button>
       </CardFooter>

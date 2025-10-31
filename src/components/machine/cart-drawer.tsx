@@ -41,7 +41,7 @@ export function CartDrawer({
             </div>
           ) : (
             <ScrollArea className="h-[calc(100svh-180px)] pr-4">
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-4">
                 {cartItems.map((item) => {
                   const image = PlaceHolderImages.find(
                     (p) => p.id === item.product.imageId
@@ -49,9 +49,9 @@ export function CartDrawer({
                   return (
                     <div
                       key={item.product.id}
-                      className="flex items-start gap-4"
+                      className="flex items-start gap-3"
                     >
-                      <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-md sm:h-20 sm:w-20">
+                      <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-md">
                         <Image
                           src={
                             image?.imageUrl ??
@@ -64,15 +64,15 @@ export function CartDrawer({
                         />
                       </div>
                       <div className="flex-1">
-                        <h4 className="font-semibold">{item.product.name}</h4>
-                        <p className="text-sm text-muted-foreground">
+                        <h4 className="text-sm font-semibold sm:text-base">{item.product.name}</h4>
+                        <p className="text-xs text-muted-foreground sm:text-sm">
                           ₹{item.product.price}
                         </p>
                         <div className="mt-2 flex items-center gap-2">
                           <Button
                             variant="outline"
                             size="icon"
-                            className="h-7 w-7 sm:h-6 sm:w-6"
+                            className="h-6 w-6"
                             onClick={() =>
                               updateCartItemQuantity(
                                 item.product.id,
@@ -82,11 +82,11 @@ export function CartDrawer({
                           >
                             <Minus className="h-3 w-3" />
                           </Button>
-                          <span className="w-8 text-center">{item.quantity}</span>
+                          <span className="w-6 text-center text-sm">{item.quantity}</span>
                           <Button
                             variant="outline"
                             size="icon"
-                            className="h-7 w-7 sm:h-6 sm:w-6"
+                            className="h-6 w-6"
                             onClick={() =>
                               updateCartItemQuantity(
                                 item.product.id,
@@ -99,13 +99,13 @@ export function CartDrawer({
                         </div>
                       </div>
                       <div className="flex flex-col items-end gap-1 text-right">
-                        <p className="font-semibold">
-                          ₹{item.product.price * item.quantity}
+                        <p className="font-semibold text-sm sm:text-base">
+                          ₹{(item.product.price * item.quantity).toFixed(2)}
                         </p>
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-7 w-7 text-muted-foreground"
+                          className="h-6 w-6 text-muted-foreground"
                           onClick={() =>
                             updateCartItemQuantity(item.product.id, 0)
                           }
@@ -122,7 +122,7 @@ export function CartDrawer({
         </div>
         {cartItems.length > 0 && (
           <SheetFooter className="mt-auto flex-col gap-4 border-t border-border pt-4">
-            <div className="flex justify-between text-lg font-semibold">
+            <div className="flex justify-between text-base font-semibold sm:text-lg">
               <span>Total</span>
               <span>₹{cartTotal.toFixed(2)}</span>
             </div>
