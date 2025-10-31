@@ -8,83 +8,151 @@ import { FieldValue } from 'firebase-admin/firestore';
 const generateESP32Code = (machineId: string, ipAddress: string) => {
   return `
 // =================================================================
-// BLACK BOX - Vending Machine ESP32 Firmware
+// BLACK BOX - Vending Machine ESP32 Firmware (v2.0)
 // Machine ID: ${machineId}
-// IP Address: ${ipAddress}
 //
-// This code is a template for connecting your ESP32 to the Black Box
-// backend. You will need to add your specific logic for handling
-// sensors, motors, and payments.
+// This firmware connects to Firebase Realtime Database to listen for
+// commands and report status updates.
+//
+// Required Libraries:
+// - Firebase ESP Client by Mobizt
+//   (Install from Arduino Library Manager)
 // =================================================================
 
 #include <WiFi.h>
-#include <HTTPClient.h>
-#include <ArduinoJson.h>
+#include <Firebase_ESP_Client.h>
 
-// --- WiFi Credentials ---
-const char* ssid = "YOUR_WIFI_SSID";
-const char* password = "YOUR_WIFI_PASSWORD";
+// --- Provide credentials ---
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define FIREBASE_URL "https://studio-8053763752-81ec5-default-rtdb.asia-southeast1.firebasedatabase.app/"
+#define MACHINE_ID "${machineId}"
 
-// --- Machine Configuration ---
-const char* machine_id = "${machineId}";
-const char* static_ip = "${ipAddress}"; // This is for reference, network config may vary
+// --- Firebase Objects ---
+FirebaseData stream;
+FirebaseData fbdo;
+FirebaseAuth auth;
+FirebaseConfig config;
 
-// --- Backend Configuration ---
-const char* backend_url = "https://studio-8053763752-81ec5-default-rtdb.asia-southeast1.firebasedatabase.app/"; // Replace with your actual backend endpoint
+// --- GPIO Pin for Dispensing ---
+#define DISPENSE_PIN 2 // Example GPIO pin, change as needed
+
+volatile bool dataChanged = false;
+
+void streamCallback(StreamData data) {
+  Serial.println("Stream data changed...");
+  Serial.print("Stream path: ");
+  Serial.println(data.streamPath());
+  Serial.print("Data type: ");
+  Serial.println(data.dataType());
+  
+  if (data.dataType() == "string") {
+    String command = data.stringData();
+    Serial.print("Command received: ");
+    Serial.println(command);
+    if (command == "dispense") {
+      dataChanged = true;
+    }
+  }
+}
+
+void streamTimeoutCallback(bool timeout) {
+  if (timeout) {
+    Serial.println("Stream timeout, restarting stream...");
+  }
+}
 
 void setup() {
   Serial.begin(115200);
-  Serial.println("Starting Black Box ESP32...");
+  pinMode(DISPENSE_PIN, OUTPUT);
+  digitalWrite(DISPENSE_PIN, LOW);
 
   // --- Connect to WiFi ---
-  WiFi.begin(ssid, password);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  Serial.print("Connecting to WiFi");
   while (WiFi.status() != WL_CONNECTED) {
-    delay(1000);
-    Serial.println("Connecting to WiFi...");
+    Serial.print(".");
+    delay(500);
   }
-  Serial.println("Connected to WiFi");
-  Serial.print("IP Address: ");
+  Serial.println();
+  Serial.print("Connected with IP: ");
   Serial.println(WiFi.localIP());
 
-  // --- Send a startup ping to the backend ---
-  sendHeartbeat("online");
+  // --- Initialize Firebase ---
+  config.database_url = FIREBASE_URL;
+  config.signer.test_mode = true; // Use anonymous auth
+  
+  Firebase.begin(&config, &auth);
+  Firebase.reconnectWiFi(true);
+
+  // --- Listen for commands ---
+  String path = String("machines/") + MACHINE_ID + "/command";
+  if (!Firebase.RTDB.beginStream(&stream, path.c_str())) {
+    Serial.println("------------------------------------");
+    Serial.println("Can't begin stream... Reason: " + stream.errorReason());
+    Serial.println("------------------------------------");
+  }
+
+  Firebase.RTDB.setStreamCallback(&stream, streamCallback, streamTimeoutCallback);
+  
+  Serial.println("Listening for commands...");
 }
+
+unsigned long lastHeartbeat = 0;
 
 void loop() {
-  // Main loop - check for commands, report status, etc.
-  // Send a heartbeat every 5 minutes
-  sendHeartbeat("online");
-  delay(300000); // 5 minutes
+  if (dataChanged) {
+    dataChanged = false;
+    handleDispense();
+  }
+
+  // Send heartbeat every 10 seconds
+  if (millis() - lastHeartbeat > 10000) {
+    lastHeartbeat = millis();
+    sendHeartbeat();
+  }
 }
 
-void sendHeartbeat(const char* status) {
-  if (WiFi.status() == WL_CONNECTED) {
-    HTTPClient http;
-    
-    // For Firebase Realtime Database, you need to append ".json" to your path
-    String url = String(backend_url) + "machines/" + String(machine_id) + "/status.json";
-    http.begin(url);
-    http.addHeader("Content-Type", "application/json");
+void handleDispense() {
+  Serial.println("Dispensing Item...");
 
-    // Firebase RTDB with PUT to update status
-    String requestBody = "\"" + String(status) + "\"";
+  // 1. Trigger motor/servo
+  digitalWrite(DISPENSE_PIN, HIGH);
+  delay(1000); // Keep motor on for 1 second (adjust as needed)
+  digitalWrite(DISPENSE_PIN, LOW);
 
-    int httpResponseCode = http.PUT(requestBody);
+  // 2. Update status in Firebase
+  String statusPath = String("machines/") + MACHINE_ID + "/status";
+  String lastActionPath = String("machines/") + MACHINE_ID + "/last_action";
+  String commandPath = String("machines/") + MACHINE_ID + "/command";
 
-    if (httpResponseCode > 0) {
-      String response = http.getString();
-      Serial.print("HTTP Response code: ");
-      Serial.println(httpResponseCode);
-      Serial.print("Response: ");
-      Serial.println(response);
-    } else {
-      Serial.print("Error on sending PUT: ");
-      Serial.println(httpResponseCode);
-    }
-
-    http.end();
+  if (Firebase.RTDB.setString(&fbdo, statusPath.c_str(), "dispensed")) {
+    Serial.println("Status updated to 'dispensed'");
   } else {
-    Serial.println("WiFi Disconnected. Cannot send heartbeat.");
+    Serial.println("Failed to update status: " + fbdo.errorReason());
+  }
+
+  if (Firebase.RTDB.setTimestamp(&fbdo, lastActionPath.c_str())) {
+     Serial.println("Timestamp updated");
+  }
+
+  // 3. Reset command
+  if (Firebase.RTDB.setString(&fbdo, commandPath.c_str(), "none")) {
+    Serial.println("Command reset to 'none'");
+  }
+}
+
+void sendHeartbeat() {
+  String path = String("machines/") + MACHINE_ID + "/last_ping";
+  if(Firebase.RTDB.setTimestamp(&fbdo, path.c_str())){
+    Serial.println("Heartbeat sent at " + String(millis()));
+    
+    // Also update status to active if it wasn't already
+    String statusPath = String("machines/") + MACHINE_ID + "/status";
+    Firebase.RTDB.setString(&fbdo, statusPath.c_str(), "active");
+    
+  } else {
+    Serial.println("Failed to send heartbeat: " + fbdo.errorReason());
   }
 }
 `;
@@ -117,6 +185,16 @@ export async function POST(request: Request) {
 
     // Save the new machine to Firestore
     await machinesRef.doc(newMachineId).set(newMachine);
+    
+    // Also create a node in Realtime Database for commands and status
+    const rtdbRef = admin.database().ref(`machines/${newMachineId}`);
+    await rtdbRef.set({
+      command: "none",
+      status: "offline",
+      last_ping: 0,
+      last_action: 0
+    });
+
 
     // Generate the ESP32 code
     const esp32Code = generateESP32Code(newMachineId, ipAddress);
