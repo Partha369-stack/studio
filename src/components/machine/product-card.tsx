@@ -28,9 +28,9 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
   return (
     <Card className="flex flex-col overflow-hidden border-border bg-card/50 shadow-lg transition-all duration-300 ease-in-out hover:scale-[1.02] hover:shadow-primary/20 rounded-2xl">
       <CardHeader className="p-0">
-        <div className="relative aspect-[3/4] w-full">
+        <div className="relative aspect-square w-full">
           <Image
-            src={image?.imageUrl ?? 'https://picsum.photos/seed/1/600/800'}
+            src={image?.imageUrl ?? 'https://picsum.photos/seed/1/600/600'}
             alt={product.name}
             fill
             className="object-cover"
@@ -42,7 +42,7 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
       <CardContent className="flex flex-1 flex-col p-4">
         <CardTitle className="mb-1 text-lg font-semibold text-white">{product.name}</CardTitle>
         <p className="mb-3 text-sm text-muted-foreground truncate">{product.description}</p>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between mt-auto">
           <p className="text-2xl font-bold text-[#22c55e]">₹{product.price}</p>
           <p className="text-sm text-muted-foreground">Stock: {product.stock}</p>
         </div>
