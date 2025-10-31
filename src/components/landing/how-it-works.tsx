@@ -1,4 +1,6 @@
 import Logo from '@/components/logo';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { QrCode } from 'lucide-react';
 
 export function HowItWorks() {
@@ -26,6 +28,21 @@ export function HowItWorks() {
         <p className="text-sm text-muted-foreground animate-in fade-in slide-in-from-bottom-5 delay-500 duration-1000 ease-out">
           Look for a QR code on any Black Box vending machine to get started.
         </p>
+        <div className="mt-4 flex w-full max-w-sm flex-col items-center gap-4 animate-in fade-in slide-in-from-bottom-5 delay-600 duration-1000 ease-out">
+          <div className="relative w-full text-center">
+            <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-border"></span>
+            <span className="relative bg-background px-2 text-sm text-muted-foreground">
+              OR
+            </span>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Enter the Machine ID
+          </p>
+          <div className="flex w-full max-w-xs items-center space-x-2">
+            <Input type="text" placeholder="Machine ID" />
+            <Button type="submit">Go</Button>
+          </div>
+        </div>
       </div>
     </section>
   );
