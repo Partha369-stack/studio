@@ -80,7 +80,7 @@ export default function MachinePage() {
       />
 
       <main className="container mx-auto flex-1 px-4 py-6 sm:py-8">
-        <div className="mb-6 text-center animate-in fade-in slide-in-from-bottom-4 duration-500 sm:mb-8">
+        <div className="mb-6 text-left animate-in fade-in slide-in-from-bottom-4 duration-500 sm:mb-8">
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
             Choose Your Snacks
           </h1>
