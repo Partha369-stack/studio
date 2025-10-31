@@ -1,9 +1,15 @@
-import { Hero } from '@/components/landing/hero';
+import { Features } from '@/components/landing/features';
+import { Footer } from '@/components/landing/footer';
+import { HowItWorks } from '@/components/landing/how-it-works';
 
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background text-foreground">
-      <Hero />
-    </main>
+    <div className="flex min-h-screen flex-col">
+      <main className="flex-1">
+        <HowItWorks />
+        <Features />
+      </main>
+      <Footer />
+    </div>
   );
 }

@@ -1,44 +1,43 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { CreditCard, PackageSearch, QrCode } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CreditCard, PackageSearch, ScanLine } from 'lucide-react';
 
 const features = [
   {
-    icon: <QrCode className="mb-4 h-12 w-12 text-primary" />,
+    icon: <ScanLine className="mb-4 h-10 w-10 text-primary" />,
     title: '1. Scan',
-    description: 'Use your smartphone camera to scan the unique QR code on the machine.',
+    description: 'Use your phone to scan the QR code on the machine.',
   },
   {
-    icon: <PackageSearch className="mb-4 h-12 w-12 text-primary" />,
+    icon: <PackageSearch className="mb-4 h-10 w-10 text-primary" />,
     title: '2. Select',
-    description: 'Browse the inventory on your phone and select the items you want to purchase.',
+    description: 'Browse items and add them to your cart.',
   },
   {
-    icon: <CreditCard className="mb-4 h-12 w-12 text-primary" />,
+    icon: <CreditCard className="mb-4 h-10 w-10 text-primary" />,
     title: '3. Pay & Grab',
-    description: 'Complete the payment securely on your device. The machine will dispense your items.',
+    description: 'Pay securely and the machine will dispense your items.',
   },
 ];
 
 export function Features() {
   return (
-    <section id="features" className="container py-16 md:py-24 lg:py-32 animate-in fade-in slide-in-from-bottom-20 duration-1000">
+    <section id="features" className="container pb-16 md:pb-24 lg:pb-32 animate-in fade-in slide-in-from-bottom-20 duration-1000">
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <h2 className="font-headline text-4xl font-bold uppercase tracking-wider text-white md:text-5xl">Quick & Easy</h2>
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Three simple steps to grab your favorite items.</p>
+        <h2 className="font-headline text-3xl font-bold uppercase tracking-wider text-white md:text-4xl">Quick & Easy</h2>
       </div>
 
       <div className="mt-12 grid gap-8 md:grid-cols-3">
         {features.map((feature, i) => (
           <Card
             key={i}
-            className="transform-gpu border-primary/20 bg-card transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20"
+            className="transform-gpu border-transparent bg-transparent shadow-none"
           >
-            <CardHeader>
+            <CardHeader className="items-center">
               {feature.icon}
-              <CardTitle className="font-body text-2xl font-semibold">{feature.title}</CardTitle>
+              <CardTitle className="font-body text-xl font-semibold">{feature.title}</CardTitle>
             </CardHeader>
-            <CardContent>
-              <CardDescription>{feature.description}</CardDescription>
+            <CardContent className="text-center">
+              <p className="text-muted-foreground">{feature.description}</p>
             </CardContent>
           </Card>
         ))}
