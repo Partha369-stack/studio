@@ -30,7 +30,7 @@ export function Features() {
         {features.map((feature, i) => (
           <Card
             key={i}
-            className="transform-gpu border-transparent bg-transparent shadow-none"
+            className="transform-gpu rounded-lg border border-primary/20 bg-card shadow-lg transition-shadow duration-300 hover:shadow-primary/20"
           >
             <CardHeader className="items-center">
               {feature.icon}

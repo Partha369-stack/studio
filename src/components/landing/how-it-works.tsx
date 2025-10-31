@@ -1,10 +1,15 @@
-import { Logo } from '@/components/logo';
+import Logo from '@/components/logo';
 
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="container py-16 sm:py-20 animate-in fade-in slide-in-from-bottom-16 duration-1000">
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
-        <Logo />
+        <div className="flex flex-col items-center gap-3">
+            <Logo />
+            <span className="font-headline text-5xl font-bold uppercase tracking-wider text-white">
+                Black Box
+            </span>
+        </div>
         <h1 className="font-body max-w-[600px] text-lg text-muted-foreground md:text-xl">
           Think out of the box. The future of smart vending is here.
         </h1>
