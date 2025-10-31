@@ -24,7 +24,7 @@ import { AdminHeader } from './admin-header';
 
 const menuItems = [
   { href: '/admin', icon: Home, label: 'Dashboard' },
-  { href: '#', icon: Store, label: 'Machines' },
+  { href: '/admin/machines', icon: Store, label: 'Machines' },
   { href: '#', icon: Package, label: 'Inventory' },
   { href: '#', icon: Users, label: 'Users' },
 ];
@@ -54,7 +54,7 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
                     asChild
                     tooltip={{ children: item.label }}
                   >
-                    <Link href={item.href} className="flex items-center gap-3">
+                    <Link href={item.href} className="flex items-center gap-3 w-full">
                       <item.icon />
                       <span className="group-data-[state=collapsed]:hidden">
                         {item.label}
