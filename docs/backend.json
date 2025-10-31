@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "MachineConfig": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MachineConfig",
+      "type": "object",
+      "description": "Configuration settings for individual vending machines.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the machine configuration."
+        },
+        "machineId": {
+          "type": "string",
+          "description": "Unique identifier for the vending machine this configuration applies to."
+        },
+        "configData": {
+          "type": "string",
+          "description": "JSON string containing specific configuration parameters for the vending machine (e.g., pricing, inventory slot mapping)."
+        },
+        "lastUpdated": {
+          "type": "string",
+          "description": "Timestamp of the last time this configuration was updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "machineId",
+        "configData",
+        "lastUpdated"
+      ]
+    },
+    "Order": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Order",
+      "type": "object",
+      "description": "Represents a single order placed through the vending machine.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the order."
+        },
+        "machineId": {
+          "type": "string",
+          "description": "Identifier of the vending machine where the order was placed."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. Identifier of the user who placed the order. (Relationship: User 1:N Order)"
+        },
+        "orderDate": {
+          "type": "string",
+          "description": "Date and time when the order was placed.",
+          "format": "date-time"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total amount of the order."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current status of the order (e.g., pending, completed, cancelled)."
+        },
+        "items": {
+          "type": "array",
+          "description": "List of item IDs included in the order.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "machineId",
+        "userId",
+        "orderDate",
+        "totalAmount",
+        "status",
+        "items"
+      ]
+    },
+    "InventoryItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "InventoryItem",
+      "type": "object",
+      "description": "Represents an individual item stocked in the vending machine.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the inventory item."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the inventory item (e.g., Coca-Cola)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the inventory item."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the inventory item."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Current quantity of the item in the vending machine."
+        },
+        "machineId": {
+          "type": "string",
+          "description": "Identifier of the vending machine where this item is stocked."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "quantity",
+        "machineId"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user who interacts with the vending machine.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "First name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the user."
+        },
+        "registrationDate": {
+          "type": "string",
+          "description": "Date and time when the user registered.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "firstName",
+        "lastName",
+        "registrationDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Orders are stored under each user. The `userId` is the Firebase Authentication UID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/orders/{orderId}",
+        "definition": {
+          "entityName": "Order",
+          "schema": {
+            "$ref": "#/backend/entities/Order"
+          },
+          "description": "Stores orders associated with each user. Simplifies fetching a user's order history and enforces ownership-based security.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "orderId",
+              "description": "The unique identifier for the order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/machine_configs/{machineConfigId}",
+        "definition": {
+          "entityName": "MachineConfig",
+          "schema": {
+            "$ref": "#/backend/entities/MachineConfig"
+          },
+          "description": "Stores machine configuration settings. Includes denormalized 'members' map for authorization independence (if access control is needed).",
+          "params": [
+            {
+              "name": "machineConfigId",
+              "description": "The unique identifier for the machine configuration."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/inventory_items/{inventoryItemId}",
+        "definition": {
+          "entityName": "InventoryItem",
+          "schema": {
+            "$ref": "#/backend/entities/InventoryItem"
+          },
+          "description": "Stores inventory items. The `machineId` field indicates which vending machine the item belongs to. Includes denormalized 'members' map for authorization independence (if access control is needed).",
+          "params": [
+            {
+              "name": "inventoryItemId",
+              "description": "The unique identifier for the inventory item."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support the vending machine admin system's backend logic, focusing on secure operations, user authentication, and public reads. The design prioritizes Authorization Independence via Denormalization, Structural Segregation, and Access Modeling. It includes collections for `MachineConfig`, `Order`, `InventoryItem`, and `User`. Orders are structured under each user to easily retreive a user's order history. \n\nAuthorization Independence is achieved by avoiding `get()` calls in security rules. User-specific data like Orders are stored under the `/users/{userId}` path, making ownership clear and rules simple. For collaborative data, such as access to machine configurations, a Membership Map (`members`) can be denormalized into the documents that need it. \n\nStructural Segregation is applied by separating data with different access needs. For instance, user profiles are stored in `/users/{userId}`, while machine configurations are stored in `/machine_configs/{machineConfigId}`. This allows for more specific security rules. \n\nQAPs (Rules are not Filters) are supported using structural segregation and ownership. Listing orders is secured by placing them under the `/users/{userId}/orders/{orderId}` path. The security rules will not have to filter based on user ID, making `list` operations more secure and efficient."
+  }
+}
