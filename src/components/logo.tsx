@@ -3,11 +3,11 @@ export default function Logo() {
     <svg
       version="1.0"
       xmlns="http://www.w3.org/2000/svg"
-      width="130.000000pt"
-      height="111.000000pt"
+      width="100%"
+      height="100%"
       viewBox="0 0 130.000000 111.000000"
       preserveAspectRatio="xMidYMid meet"
-      className="h-32 w-32 animate-float fill-primary"
+      className="animate-float fill-primary"
       role="img"
       aria-label="App Logo"
     >
