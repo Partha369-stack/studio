@@ -29,7 +29,7 @@ import {
   Search,
   ShoppingCart,
   Users,
-  VendingMachine,
+  Store,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -63,7 +63,7 @@ export function AdminHeader() {
               href="#"
               className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
             >
-              <VendingMachine className="h-5 w-5" />
+              <Store className="h-5 w-5" />
               Machines
             </Link>
             <Link

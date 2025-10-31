@@ -11,7 +11,7 @@ import {
   Package2,
   Settings,
   Users,
-  VendingMachine,
+  Store,
   Receipt,
 } from 'lucide-react';
 import Logo from '../logo';
@@ -48,7 +48,7 @@ export function AdminSidebar() {
                 href="#"
                 className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
               >
-                <VendingMachine className="h-5 w-5" />
+                <Store className="h-5 w-5" />
                 <span className="sr-only">Machines</span>
               </Link>
             </TooltipTrigger>
