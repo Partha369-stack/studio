@@ -30,7 +30,7 @@ const char* machine_id = "${machineId}";
 const char* static_ip = "${ipAddress}"; // This is for reference, network config may vary
 
 // --- Backend Configuration ---
-const char* backend_url = "https://your-backend-url.com/api/updates"; // Replace with your actual backend endpoint
+const char* backend_url = "https://studio-8053763752-81ec5-default-rtdb.asia-southeast1.firebasedatabase.app/"; // Replace with your actual backend endpoint
 
 void setup() {
   Serial.begin(115200);
@@ -60,18 +60,16 @@ void loop() {
 void sendHeartbeat(const char* status) {
   if (WiFi.status() == WL_CONNECTED) {
     HTTPClient http;
-    http.begin(backend_url);
+    
+    // For Firebase Realtime Database, you need to append ".json" to your path
+    String url = String(backend_url) + "machines/" + String(machine_id) + "/status.json";
+    http.begin(url);
     http.addHeader("Content-Type", "application/json");
 
-    StaticJsonDocument<200> doc;
-    doc["machine_id"] = machine_id;
-    doc["status"] = status;
-    doc["timestamp"] = millis();
+    // Firebase RTDB with PUT to update status
+    String requestBody = "\"" + String(status) + "\"";
 
-    String requestBody;
-    serializeJson(doc, requestBody);
-
-    int httpResponseCode = http.POST(requestBody);
+    int httpResponseCode = http.PUT(requestBody);
 
     if (httpResponseCode > 0) {
       String response = http.getString();
@@ -80,7 +78,7 @@ void sendHeartbeat(const char* status) {
       Serial.print("Response: ");
       Serial.println(response);
     } else {
-      Serial.print("Error on sending POST: ");
+      Serial.print("Error on sending PUT: ");
       Serial.println(httpResponseCode);
     }
 
@@ -94,9 +92,9 @@ void sendHeartbeat(const char* status) {
 
 export async function POST(request: Request) {
   try {
-    const { name, location, esp32_ip } = await request.json();
+    const { name, location, ipAddress } = await request.json();
 
-    if (!name || !location || !esp32_ip) {
+    if (!name || !location || !ipAddress) {
       return NextResponse.json({ success: false, error: 'Missing required fields' }, { status: 400 });
     }
 
@@ -108,11 +106,12 @@ export async function POST(request: Request) {
     const newMachineId = `VM-${String(count + 1).padStart(3, '0')}`;
 
     const newMachine = {
-      machine_id: newMachineId,
+      id: newMachineId,
       name,
       location,
-      esp32_ip,
-      status: 'offline', // Default status
+      ipAddress,
+      status: 'Offline', // Default status
+      lastPing: 'Never',
       createdAt: FieldValue.serverTimestamp(),
     };
 
@@ -120,16 +119,37 @@ export async function POST(request: Request) {
     await machinesRef.doc(newMachineId).set(newMachine);
 
     // Generate the ESP32 code
-    const esp32Code = generateESP32Code(newMachineId, esp32_ip);
+    const esp32Code = generateESP32Code(newMachineId, ipAddress);
 
     return NextResponse.json({
       success: true,
-      machine_id: newMachineId,
+      machine: newMachine,
       esp32_code: esp32Code,
     });
 
   } catch (error: any) {
     console.error('Error adding machine:', error);
     return NextResponse.json({ success: false, error: 'Failed to add machine' }, { status: 500 });
+  }
+}
+
+export async function GET() {
+  try {
+    const machinesRef = adminDB.collection('machines');
+    const snapshot = await machinesRef.orderBy('createdAt', 'asc').get();
+
+    if (snapshot.empty) {
+      return NextResponse.json({ success: true, machines: [] });
+    }
+
+    const machines: any[] = [];
+    snapshot.forEach(doc => {
+      machines.push({ id: doc.id, ...doc.data() });
+    });
+
+    return NextResponse.json({ success: true, machines });
+  } catch (error: any) {
+    console.error('Error fetching machines:', error);
+    return NextResponse.json({ success: false, error: 'Failed to fetch machines' }, { status: 500 });
   }
 }
