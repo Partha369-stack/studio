@@ -1,6 +1,6 @@
 import Logo from '@/components/logo';
 import { Button } from '@/components/ui/button';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingCart, CircleUser } from 'lucide-react';
 
 type MachineHeaderProps = {
   machineId: string;
@@ -15,16 +15,16 @@ export function MachineHeader({
 }: MachineHeaderProps) {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="/" className="flex items-center gap-2 sm:gap-3">
-          <div className="h-12 w-12 sm:h-14 sm:w-14">
+          <div className="h-10 w-10 sm:h-12 sm:w-12">
             <Logo />
           </div>
           <div className="flex flex-col">
             <span className="font-headline text-lg font-bold uppercase tracking-wider text-primary sm:text-xl">
               Black Box
             </span>
-            <span className="font-body text-xs text-muted-foreground">
+            <span className="font-body text-xs text-muted-foreground sm:block">
               Think Out of Box
             </span>
           </div>
@@ -47,6 +47,14 @@ export function MachineHeader({
               </span>
             )}
             <span className="sr-only">Open cart</span>
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="relative h-9 w-9"
+          >
+            <CircleUser className="h-5 w-5" />
+            <span className="sr-only">User profile</span>
           </Button>
         </div>
       </div>
