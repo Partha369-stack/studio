@@ -12,7 +12,7 @@ export function HowItWorks() {
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
         <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-bottom-5 delay-200 duration-1000 ease-out">
           <Logo />
-          <h1 className="font-headline text-5xl font-bold uppercase tracking-wider text-primary animate-in fade-in slide-in-from-bottom-5 delay-200 duration-1000 ease-out">
+          <h1 className="font-headline text-5xl font-bold uppercase tracking-wider text-primary">
             Black Box
           </h1>
           <p className="font-body text-lg text-muted-foreground md:text-xl">
