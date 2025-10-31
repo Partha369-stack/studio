@@ -36,7 +36,7 @@ export function ProductCard({
   return (
     <Card className="flex flex-col overflow-hidden border-border bg-card/50 shadow-lg transition-all duration-300 ease-in-out hover:scale-[1.02] hover:shadow-primary/20 rounded-2xl">
       <CardHeader className="p-0">
-        <div className="relative aspect-square w-full">
+        <div className="relative aspect-video w-full">
           <Image
             src={image?.imageUrl ?? 'https://picsum.photos/seed/1/600/600'}
             alt={product.name}
@@ -54,7 +54,7 @@ export function ProductCard({
         <p className="mb-1 text-xs text-muted-foreground truncate">
           {product.description}
         </p>
-        <p className="text-xs font-medium text-primary/80">Slot - {product.slot}</p>
+        <p className="text-xs font-medium text-white/80">Slot - {product.slot}</p>
         <div className="flex items-center justify-between mt-auto pt-1">
           <p className="text-xs font-bold text-[#22c55e]">
             ₹{product.price}
