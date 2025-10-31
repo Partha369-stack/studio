@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,16 +10,25 @@ import { Logo } from '../logo';
 export function Hero() {
   const [machineId, setMachineId] = useState('');
   const router = useRouter();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleVisitMachine = () => {
     if (machineId.trim()) {
       router.push(`/machine/${machineId}`);
     }
   };
+  
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <section className="container flex flex-col items-center justify-center text-center">
-      <div className="mx-auto flex max-w-2xl flex-col items-center gap-6">
+      <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 py-20 animate-in fade-in slide-in-from-bottom-16 duration-1000">
         <Logo className="mb-4" />
         <h1 className="font-headline text-5xl font-bold uppercase tracking-wider text-white sm:text-6xl md:text-7xl">
           Black Box
