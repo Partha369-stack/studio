@@ -38,7 +38,7 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
         <Sidebar collapsible="icon">
           <SidebarHeader>
             <div
-              className="flex items-center gap-2 [&_span]:opacity-100 
+              className="flex items-center justify-center gap-2 [&_span]:opacity-100 
               group-data-[collapsible=icon]:w-8 
               group-data-[collapsible=icon]:[justify-content:center] 
               group-data-[collapsible=icon]:[&_span]:opacity-0 
@@ -46,9 +46,6 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
               transition-all duration-300 ease-in-out"
             >
               <Logo />
-              <span className="font-headline text-lg font-bold uppercase tracking-wider text-primary">
-                Black Box
-              </span>
             </div>
           </SidebarHeader>
           <SidebarContent className="p-2">
