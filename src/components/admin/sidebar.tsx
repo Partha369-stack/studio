@@ -54,9 +54,9 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
                     asChild
                     tooltip={{ children: item.label }}
                   >
-                    <Link href={item.href}>
+                    <Link href={item.href} className="flex items-center gap-3">
                       <item.icon />
-                      <span className="group-data-[collapsible=icon]:opacity-0 transition-opacity duration-300">
+                      <span className="group-data-[state=collapsed]:hidden">
                         {item.label}
                       </span>
                     </Link>
@@ -73,9 +73,9 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
                   asChild
                   tooltip={{ children: settingsItem.label }}
                 >
-                  <Link href={settingsItem.href}>
+                  <Link href={settingsItem.href} className="flex items-center gap-3">
                     <settingsItem.icon />
-                    <span className="group-data-[collapsible=icon]:opacity-0 transition-opacity duration-300">
+                    <span className="group-data-[state=collapsed]:hidden">
                       {settingsItem.label}
                     </span>
                   </Link>
