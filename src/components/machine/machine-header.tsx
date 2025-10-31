@@ -15,13 +15,13 @@ export function MachineHeader({
 }: MachineHeaderProps) {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="/" className="flex items-center gap-2 sm:gap-3">
-          <div className="h-8 w-8 sm:h-10 sm:w-10">
+          <div className="h-10 w-10 sm:h-12 sm:w-12">
             <Logo />
           </div>
           <div className="flex flex-col">
-            <span className="font-headline text-md font-bold uppercase tracking-wider text-primary sm:text-lg">
+            <span className="font-headline text-lg font-bold uppercase tracking-wider text-primary sm:text-xl">
               Black Box
             </span>
             <span className="hidden text-xs text-muted-foreground sm:block">
@@ -31,13 +31,13 @@ export function MachineHeader({
         </a>
 
         <div className="flex items-center space-x-2 sm:space-x-4">
-          <div className="rounded-md bg-muted px-2 py-1 text-xs text-muted-foreground sm:px-3 sm:py-1.5 md:text-sm">
+          <div className="rounded-md bg-muted px-3 py-1.5 text-sm text-muted-foreground md:text-base">
             ID: <span className="font-semibold text-white">{machineId}</span>
           </div>
           <Button
             variant="ghost"
             size="icon"
-            className="relative h-8 w-8"
+            className="relative h-9 w-9"
             onClick={onCartClick}
           >
             <ShoppingCart className="h-5 w-5" />
