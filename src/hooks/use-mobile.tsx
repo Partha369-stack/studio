@@ -13,9 +13,7 @@ export function useIsMobile() {
       setIsMobile(mql.matches)
     }
 
-    // Set the initial value
     onChange()
-
     mql.addEventListener("change", onChange)
 
     return () => {
