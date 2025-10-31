@@ -7,7 +7,7 @@ export default function Logo() {
       height="111.000000pt"
       viewBox="0 0 130.000000 111.000000"
       preserveAspectRatio="xMidYMid meet"
-      className="h-32 w-32 fill-primary"
+      className="h-32 w-32 animate-float fill-primary"
       role="img"
       aria-label="App Logo"
     >
