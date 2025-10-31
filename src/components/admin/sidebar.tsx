@@ -38,9 +38,9 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
         <Sidebar collapsible="icon">
           <SidebarHeader>
             <div
-              className="flex items-center justify-center gap-2 [&_span]:opacity-100 
-              group-data-[collapsible=icon]:w-8 
-              group-data-[collapsible=icon]:[justify-content:center] 
+              className="flex items-center gap-2 [&_span]:opacity-100 
+              group-data-[collapsible=icon]:w-full 
+              group-data-[collapsible=icon]:justify-center
               group-data-[collapsible=icon]:[&_span]:opacity-0 
               group-data-[collapsible=icon]:[&_svg]:mr-0 
               transition-all duration-300 ease-in-out"
