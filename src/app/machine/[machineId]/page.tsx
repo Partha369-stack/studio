@@ -33,35 +33,32 @@ export default function MachinePage() {
     return () => clearTimeout(timer);
   }, []);
 
-  const addToCart = (product: Product, quantity: number) => {
-    if (quantity <= 0) return;
-
-    setCart((prevCart) => {
-      const existingItem = prevCart.find(
-        (item) => item.product.id === product.id
-      );
-      if (existingItem) {
-        return prevCart.map((item) =>
-          item.product.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
-        );
-      }
-      return [...prevCart, { product, quantity }];
-    });
-    setIsCartOpen(true);
-  };
-
   const updateCartItemQuantity = (productId: string, newQuantity: number) => {
     setCart((prevCart) => {
+      const existingItem = prevCart.find(
+        (item) => item.product.id === productId
+      );
+
       if (newQuantity <= 0) {
+        // Remove item if quantity is 0 or less
         return prevCart.filter((item) => item.product.id !== productId);
       }
-      return prevCart.map((item) =>
-        item.product.id === productId
-          ? { ...item, quantity: newQuantity }
-          : item
-      );
+
+      if (existingItem) {
+        // Update quantity for existing item
+        return prevCart.map((item) =>
+          item.product.id === productId
+            ? { ...item, quantity: newQuantity }
+            : item
+        );
+      } else {
+        // Add new item to cart
+        const product = allProducts.find((p) => p.id === productId);
+        if (product) {
+          return [...prevCart, { product, quantity: newQuantity }];
+        }
+      }
+      return prevCart;
     });
   };
 
@@ -79,12 +76,12 @@ export default function MachinePage() {
         onCartClick={() => setIsCartOpen(true)}
       />
 
-      <main className="container mx-auto flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 max-w-[1200px]">
+      <main className="container mx-auto flex-1 px-4 py-6 sm:px-6 lg:px-8 max-w-[1200px]">
         <div className="mb-4 text-left animate-in fade-in slide-in-from-bottom-4 duration-500 sm:mb-6">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-xl font-bold tracking-tight text-white">
             Choose Your Snacks
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-xs text-muted-foreground">
             Fresh snacks and beverages available 24/7
           </p>
         </div>
@@ -93,7 +90,7 @@ export default function MachinePage() {
             <Loader className="h-12 w-12 animate-spin text-primary" />
           </div>
         ) : products.length > 0 ? (
-          <ProductGrid products={products} addToCart={addToCart} />
+          <ProductGrid products={products} cartItems={cart} onQuantityChange={updateCartItemQuantity} />
         ) : (
           <div className="text-center py-16">
             <p className="text-xl text-muted-foreground">No products available for this machine.</p>
