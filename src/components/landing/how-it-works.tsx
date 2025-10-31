@@ -12,7 +12,7 @@ export function HowItWorks() {
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
         <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-bottom-5 delay-200 duration-1000 ease-out">
           <Logo />
-          <span className="font-headline text-5xl font-bold uppercase tracking-wider text-primary">
+          <span className="font-headline text-5xl font-bold uppercase tracking-wider text-primary animate-in fade-in slide-in-from-bottom-5 delay-200 duration-1000 ease-out">
             Black Box
           </span>
           <p className="font-body text-lg text-muted-foreground md:text-xl">
@@ -35,9 +35,9 @@ export function HowItWorks() {
               OR
             </span>
           </div>
-          <p className="text-sm text-muted-foreground">
+          <div className="text-sm text-muted-foreground">
             Enter the Machine ID
-          </p>
+          </div>
           <div className="flex w-full max-w-xs items-center space-x-2">
             <Input type="text" placeholder="Machine ID" />
             <Button type="submit">Go</Button>
