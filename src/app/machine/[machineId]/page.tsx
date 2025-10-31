@@ -79,7 +79,7 @@ export default function MachinePage() {
         onCartClick={() => setIsCartOpen(true)}
       />
 
-      <main className="container mx-auto flex-1 px-4 py-6 sm:py-8 max-w-[1200px]">
+      <main className="container mx-auto flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 max-w-[1200px]">
         <div className="mb-6 text-left animate-in fade-in slide-in-from-bottom-4 duration-500 sm:mb-8">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
             Choose Your Snacks

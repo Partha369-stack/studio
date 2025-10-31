@@ -7,7 +7,7 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="container animate-in fade-in slide-in-from-bottom-5 duration-1000 ease-out py-16 sm:py-20"
+      className="container px-4 sm:px-6 lg:px-8 animate-in fade-in slide-in-from-bottom-5 duration-1000 ease-out py-16 sm:py-20"
     >
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
         <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-bottom-5 delay-200 duration-1000 ease-out">

@@ -21,7 +21,7 @@ const features = [
 
 export function Features() {
   return (
-    <section id="features" className="container pb-16 md:pb-24 lg:pb-32 animate-in fade-in slide-in-from-bottom-20 duration-1000">
+    <section id="features" className="container px-4 sm:px-6 lg:px-8 pb-16 md:pb-24 lg:pb-32 animate-in fade-in slide-in-from-bottom-20 duration-1000">
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
         <h2 className="font-headline text-3xl font-bold uppercase tracking-wider text-white md:text-4xl">Quick & Easy</h2>
       </div>
