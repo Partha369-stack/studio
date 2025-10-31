@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { ProductGrid } from '@/components/machine/product-grid';
 import { MachineHeader } from '@/components/machine/machine-header';
@@ -23,14 +23,15 @@ export default function MachinePage() {
   const [products, setProducts] = useState<Product[]>([]);
 
   // Simulate fetching products for the machine
-  useState(() => {
-    setTimeout(() => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
       // In a real app, you would fetch this from a database based on machineId
       const machineProducts = allProducts.slice(0, 12);
       setProducts(machineProducts);
       setIsLoading(false);
     }, 1500);
-  });
+    return () => clearTimeout(timer);
+  }, []);
 
   const addToCart = (product: Product, quantity: number) => {
     if (quantity <= 0) return;
@@ -78,12 +79,12 @@ export default function MachinePage() {
         onCartClick={() => setIsCartOpen(true)}
       />
 
-      <main className="container mx-auto flex-1 px-4 py-8">
-        <div className="mb-8 text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+      <main className="container mx-auto flex-1 px-4 py-6 sm:py-8">
+        <div className="mb-6 text-center animate-in fade-in slide-in-from-bottom-4 duration-500 sm:mb-8">
+          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
             Choose Your Snacks
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
+          <p className="mt-2 text-md text-muted-foreground sm:mt-4 sm:text-lg">
             Fresh snacks and beverages available 24/7
           </p>
         </div>

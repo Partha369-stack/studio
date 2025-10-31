@@ -15,31 +15,30 @@ export function MachineHeader({
 }: MachineHeaderProps) {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center space-x-4 sm:justify-between sm:space-x-0">
-        <div className="flex gap-6 md:gap-10">
-          <a href="/" className="flex items-center space-x-2">
-            <Logo />
-            <div className='flex flex-col'>
-                <span className="font-headline text-lg font-bold uppercase tracking-wider text-primary">
-                    Black Box
-                </span>
-                <span className="text-xs text-muted-foreground">
-                    Think Out of Box
-                </span>
-            </div>
-          </a>
-        </div>
+      <div className="container flex h-16 items-center justify-between">
+        <a href="/" className="flex items-center space-x-2">
+          <Logo />
+          <div className="flex flex-col">
+            <span className="font-headline text-lg font-bold uppercase tracking-wider text-primary">
+              Black Box
+            </span>
+            <span className="hidden text-xs text-muted-foreground sm:block">
+              Think Out of Box
+            </span>
+          </div>
+        </a>
 
-        <div className="flex flex-1 items-center justify-end space-x-4">
-            <div className="text-sm text-muted-foreground">
-                Machine ID: <span className="font-semibold text-white">{machineId}</span>
-            </div>
+        <div className="flex items-center space-x-2 sm:space-x-4">
+          <div className="hidden rounded-md bg-muted px-3 py-1 text-sm text-muted-foreground sm:block">
+            ID: <span className="font-semibold text-white">{machineId}</span>
+          </div>
           <Button
             variant="ghost"
-            className="relative"
+            size="icon"
+            className="relative h-8 w-8"
             onClick={onCartClick}
           >
-            <ShoppingCart className="h-6 w-6" />
+            <ShoppingCart className="h-5 w-5" />
             {cartItemCount > 0 && (
               <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                 {cartItemCount}

@@ -5,14 +5,12 @@ import {
   SheetHeader,
   SheetTitle,
   SheetFooter,
-  SheetClose,
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { CartItem } from '@/app/machine/[machineId]/page';
 import Image from 'next/image';
 import { Minus, Plus, X } from 'lucide-react';
 import { ScrollArea } from '../ui/scroll-area';
-import { Separator } from '../ui/separator';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type CartDrawerProps = {
@@ -32,9 +30,9 @@ export function CartDrawer({
 }: CartDrawerProps) {
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent className="flex w-full flex-col bg-[#0B1120] text-white sm:max-w-lg">
+      <SheetContent className="flex w-full flex-col bg-[#0B1120] text-white sm:max-w-md">
         <SheetHeader className="pr-6">
-          <SheetTitle className='text-white'>My Cart</SheetTitle>
+          <SheetTitle className="text-white">My Cart</SheetTitle>
         </SheetHeader>
         <div className="flex-1 overflow-y-auto">
           {cartItems.length === 0 ? (
@@ -42,56 +40,82 @@ export function CartDrawer({
               <p className="text-muted-foreground">Your cart is empty.</p>
             </div>
           ) : (
-            <ScrollArea className="h-[calc(100vh-200px)] pr-6">
+            <ScrollArea className="h-[calc(100svh-180px)] pr-4">
               <div className="flex flex-col gap-6">
                 {cartItems.map((item) => {
-                  const image = PlaceHolderImages.find(p => p.id === item.product.imageId);
+                  const image = PlaceHolderImages.find(
+                    (p) => p.id === item.product.imageId
+                  );
                   return (
-                  <div key={item.product.id} className="flex items-center gap-4">
-                    <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-md">
-                      <Image
-                        src={image?.imageUrl ?? 'https://picsum.photos/seed/1/200/200'}
-                        alt={item.product.name}
-                        fill
-                        className="object-cover"
-                        data-ai-hint={image?.imageHint}
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-semibold">{item.product.name}</h4>
-                      <p className="text-sm text-muted-foreground">
-                        ₹{item.product.price}
-                      </p>
-                      <div className="mt-2 flex items-center gap-2">
+                    <div
+                      key={item.product.id}
+                      className="flex items-start gap-4"
+                    >
+                      <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-md sm:h-20 sm:w-20">
+                        <Image
+                          src={
+                            image?.imageUrl ??
+                            'https://picsum.photos/seed/1/200/200'
+                          }
+                          alt={item.product.name}
+                          fill
+                          className="object-cover"
+                          data-ai-hint={image?.imageHint}
+                        />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-semibold">{item.product.name}</h4>
+                        <p className="text-sm text-muted-foreground">
+                          ₹{item.product.price}
+                        </p>
+                        <div className="mt-2 flex items-center gap-2">
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            className="h-7 w-7 sm:h-6 sm:w-6"
+                            onClick={() =>
+                              updateCartItemQuantity(
+                                item.product.id,
+                                item.quantity - 1
+                              )
+                            }
+                          >
+                            <Minus className="h-3 w-3" />
+                          </Button>
+                          <span className="w-8 text-center">{item.quantity}</span>
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            className="h-7 w-7 sm:h-6 sm:w-6"
+                            onClick={() =>
+                              updateCartItemQuantity(
+                                item.product.id,
+                                item.quantity + 1
+                              )
+                            }
+                          >
+                            <Plus className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      </div>
+                      <div className="flex flex-col items-end gap-1 text-right">
+                        <p className="font-semibold">
+                          ₹{item.product.price * item.quantity}
+                        </p>
                         <Button
-                          variant="outline"
+                          variant="ghost"
                           size="icon"
-                          className="h-6 w-6"
-                          onClick={() => updateCartItemQuantity(item.product.id, item.quantity - 1)}
+                          className="h-7 w-7 text-muted-foreground"
+                          onClick={() =>
+                            updateCartItemQuantity(item.product.id, 0)
+                          }
                         >
-                          <Minus className="h-3 w-3" />
-                        </Button>
-                        <span>{item.quantity}</span>
-                        <Button
-                          variant="outline"
-                          size="icon"
-                          className="h-6 w-6"
-                          onClick={() => updateCartItemQuantity(item.product.id, item.quantity + 1)}
-                        >
-                          <Plus className="h-3 w-3" />
+                          <X className="h-4 w-4" />
                         </Button>
                       </div>
                     </div>
-                    <div className="text-right">
-                        <p className="font-semibold">
-                        ₹{item.product.price * item.quantity}
-                        </p>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" onClick={() => updateCartItemQuantity(item.product.id, 0)}>
-                            <X className="h-4 w-4" />
-                        </Button>
-                    </div>
-                  </div>
-                )})}
+                  );
+                })}
               </div>
             </ScrollArea>
           )}
@@ -100,7 +124,7 @@ export function CartDrawer({
           <SheetFooter className="mt-auto flex-col gap-4 border-t border-border pt-4">
             <div className="flex justify-between text-lg font-semibold">
               <span>Total</span>
-              <span>₹{cartTotal}</span>
+              <span>₹{cartTotal.toFixed(2)}</span>
             </div>
             <Button size="lg" className="w-full">
               Proceed to Pay
