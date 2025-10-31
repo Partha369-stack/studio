@@ -17,7 +17,7 @@ export function HowItWorks() {
           </p>
         </div>
         <h1 className="font-body max-w-[600px] text-lg text-muted-foreground md:text-xl animate-in fade-in slide-in-from-bottom-5 delay-300 duration-1000 ease-out">
-          The future of smart vending is here.
+          Built not just to sell — but to simplify what’s unseen.
         </h1>
         <div className="my-8 rounded-lg bg-primary/10 p-4 animate-in fade-in slide-in-from-bottom-5 delay-400 duration-1000 ease-out">
           <svg
