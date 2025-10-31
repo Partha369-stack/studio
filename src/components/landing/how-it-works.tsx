@@ -12,16 +12,16 @@ export function HowItWorks() {
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
         <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-bottom-5 delay-200 duration-1000 ease-out">
           <Logo />
-          <span className="font-headline text-5xl font-bold uppercase tracking-wider text-primary animate-in fade-in slide-in-from-bottom-5 delay-200 duration-1000 ease-out">
+          <h1 className="font-headline text-5xl font-bold uppercase tracking-wider text-primary animate-in fade-in slide-in-from-bottom-5 delay-200 duration-1000 ease-out">
             Black Box
-          </span>
+          </h1>
           <p className="font-body text-lg text-muted-foreground md:text-xl">
             Think Out of the Box
           </p>
         </div>
-        <h1 className="font-body max-w-[600px] text-lg text-muted-foreground md:text-xl animate-in fade-in slide-in-from-bottom-5 delay-300 duration-1000 ease-out">
+        <p className="font-body max-w-[600px] text-lg text-muted-foreground md:text-xl animate-in fade-in slide-in-from-bottom-5 delay-300 duration-1000 ease-out">
           Built not just to sell — but to simplify what’s unseen.
-        </h1>
+        </p>
         <div className="my-8 rounded-lg bg-primary/10 p-4 animate-in fade-in slide-in-from-bottom-5 delay-400 duration-1000 ease-out">
           <QrCode className="h-32 w-32 text-primary transition-transform duration-500 ease-in-out hover:scale-105" />
         </div>
