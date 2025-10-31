@@ -26,7 +26,7 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
   const image = PlaceHolderImages.find(p => p.id === product.imageId);
   
   return (
-    <Card className="flex flex-col overflow-hidden border-border bg-card/50 shadow-lg transition-all duration-300 ease-in-out hover:scale-[1.02] hover:shadow-primary/20">
+    <Card className="flex flex-col overflow-hidden border-border bg-card/50 shadow-lg transition-all duration-300 ease-in-out hover:scale-[1.02] hover:shadow-primary/20 rounded-2xl">
       <CardHeader className="p-0">
         <div className="relative aspect-[3/4] w-full">
           <Image
@@ -39,35 +39,35 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
           />
         </div>
       </CardHeader>
-      <CardContent className="flex flex-1 flex-col p-3 sm:p-4">
-        <CardTitle className="mb-1 text-md font-semibold text-white sm:text-lg">{product.name}</CardTitle>
-        <p className="mb-3 text-xs text-muted-foreground sm:text-sm flex-1">{product.description}</p>
+      <CardContent className="flex flex-1 flex-col p-4">
+        <CardTitle className="mb-1 text-lg font-semibold text-white">{product.name}</CardTitle>
+        <p className="mb-3 text-sm text-muted-foreground flex-1">{product.description}</p>
         <div className="flex items-center justify-between">
-          <p className="text-xl font-bold text-[#22c55e] sm:text-2xl">₹{product.price}</p>
-          <p className="text-xs sm:text-sm text-muted-foreground">Stock: {product.stock}</p>
+          <p className="text-2xl font-bold text-[#22c55e]">₹{product.price}</p>
+          <p className="text-sm text-muted-foreground">Stock: {product.stock}</p>
         </div>
       </CardContent>
-      <CardFooter className="flex flex-col items-stretch gap-2 p-3 sm:gap-3">
-        <div className="flex items-center justify-center gap-2 sm:gap-4">
+      <CardFooter className="flex flex-col items-stretch gap-3 p-4">
+        <div className="flex items-center justify-center gap-4">
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8 rounded-full sm:h-9 sm:w-9"
+            className="h-9 w-9 rounded-full"
             onClick={() => setQuantity(Math.max(0, quantity - 1))}
           >
             <Minus className="h-4 w-4" />
           </Button>
-          <span className="w-10 text-center text-lg font-medium sm:text-xl">{quantity}</span>
+          <span className="w-10 text-center text-xl font-medium">{quantity}</span>
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8 rounded-full sm:h-9 sm:w-9"
+            className="h-9 w-9 rounded-full"
             onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
           >
             <Plus className="h-4 w-4" />
           </Button>
         </div>
-        <Button onClick={handleAddToCart} disabled={quantity === 0} size="sm">
+        <Button onClick={handleAddToCart} disabled={quantity === 0}>
           Add to Cart
         </Button>
       </CardFooter>

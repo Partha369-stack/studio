@@ -72,16 +72,16 @@ export default function MachinePage() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0B1120] text-[#E5E7EB]">
+    <div className="flex min-h-screen flex-col bg-[#0B1120] text-[#E5E7EB] overflow-x-hidden">
       <MachineHeader
         machineId={machineId}
         cartItemCount={cartItemCount}
         onCartClick={() => setIsCartOpen(true)}
       />
 
-      <main className="container mx-auto flex-1 px-4 py-6 sm:py-8">
+      <main className="container mx-auto flex-1 px-4 py-6 sm:py-8 max-w-[1200px]">
         <div className="mb-6 text-left animate-in fade-in slide-in-from-bottom-4 duration-500 sm:mb-8">
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
             Choose Your Snacks
           </h1>
           <p className="mt-2 text-md text-muted-foreground sm:mt-4 sm:text-lg">
