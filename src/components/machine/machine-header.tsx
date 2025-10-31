@@ -51,9 +51,9 @@ export function MachineHeader({
           <Button
             variant="ghost"
             size="icon"
-            className="relative h-12 w-12"
+            className="relative h-16 w-16"
           >
-            <CircleUser className="h-8 w-8" />
+            <CircleUser className="h-12 w-12" />
             <span className="sr-only">User profile</span>
           </Button>
         </div>
