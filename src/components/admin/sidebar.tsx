@@ -18,7 +18,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
-  SidebarTrigger,
   useSidebar,
 } from '../ui/sidebar';
 import { AdminHeader } from './admin-header';
@@ -51,7 +50,6 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
                 Black Box
               </span>
             </div>
-            <SidebarTrigger className="hidden md:flex" />
           </SidebarHeader>
           <SidebarContent className="p-2">
             <SidebarMenu>
