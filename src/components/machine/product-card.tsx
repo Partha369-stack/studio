@@ -41,7 +41,7 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
       </CardHeader>
       <CardContent className="flex flex-1 flex-col p-4">
         <CardTitle className="mb-1 text-lg font-semibold text-white">{product.name}</CardTitle>
-        <p className="mb-3 text-sm text-muted-foreground flex-1">{product.description}</p>
+        <p className="mb-3 text-sm text-muted-foreground truncate">{product.description}</p>
         <div className="flex items-center justify-between">
           <p className="text-2xl font-bold text-[#22c55e]">₹{product.price}</p>
           <p className="text-sm text-muted-foreground">Stock: {product.stock}</p>
