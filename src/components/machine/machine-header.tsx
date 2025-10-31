@@ -31,7 +31,7 @@ export function MachineHeader({
         </a>
 
         <div className="flex items-center space-x-2 sm:space-x-4">
-          <div className="hidden rounded-md bg-muted px-3 py-1.5 text-xs text-muted-foreground sm:block md:text-sm">
+          <div className="rounded-md bg-muted px-2 py-1 text-xs text-muted-foreground sm:px-3 sm:py-1.5 md:text-sm">
             ID: <span className="font-semibold text-white">{machineId}</span>
           </div>
           <Button
