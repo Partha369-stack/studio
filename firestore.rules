@@ -101,6 +101,10 @@ service cloud.firestore {
       allow update: if false; // TODO: Add owner validation once the schema is updated with an ownership field or members map.
       allow delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field or members map.
     }
+    
+    match /machines/{machineId} {
+      allow read, write: if true; // Allows read and write access to the machines collection. In a production environment, you should restrict this to authenticated admin users.
+    }
 
     /**
      * @description Controls access to inventory items. Currently allows public read access. Write access should be controlled with denormalized 'members' map on the document.
