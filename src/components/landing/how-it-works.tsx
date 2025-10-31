@@ -9,9 +9,12 @@ export function HowItWorks() {
             <span className="font-headline text-5xl font-bold uppercase tracking-wider text-white">
                 Black Box
             </span>
+            <p className="font-body text-lg text-muted-foreground md:text-xl">
+              Think Out of the Box
+            </p>
         </div>
         <h1 className="font-body max-w-[600px] text-lg text-muted-foreground md:text-xl">
-          Think out of the box. The future of smart vending is here.
+          The future of smart vending is here.
         </h1>
         <div className="my-8 rounded-lg bg-primary/10 p-4">
           <svg
