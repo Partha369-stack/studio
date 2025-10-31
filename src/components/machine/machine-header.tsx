@@ -24,7 +24,7 @@ export function MachineHeader({
             <span className="font-headline text-lg font-bold uppercase tracking-wider text-primary sm:text-xl">
               Black Box
             </span>
-            <span className="hidden font-body text-xs text-muted-foreground sm:block">
+            <span className="font-body text-xs text-muted-foreground">
               Think Out of Box
             </span>
           </div>
