@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "chips",
+      "description": "A bowl of crispy potato chips.",
+      "imageUrl": "https://images.unsplash.com/photo-1617102738820-bee2545405fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwb3RhdG8lMjBjaGlwc3xlbnwwfHx8fDE3NjE4NTIwNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "potato chips"
+    },
+    {
+      "id": "chocolate",
+      "description": "A bar of rich milk chocolate.",
+      "imageUrl": "https://images.unsplash.com/photo-1618320362989-d8a9eb2a1e52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaG9jb2xhdGUlMjBiYXJ8ZW58MHx8fHwxNzYxODA4MTQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chocolate bar"
+    },
+    {
+      "id": "energy_drink",
+      "description": "A can of refreshing energy drink.",
+      "imageUrl": "https://images.unsplash.com/photo-1560689189-65b6ed6228e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlbmVyZ3klMjBkcmlua3xlbnwwfHx8fDE3NjE5MTA1MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "energy drink"
+    },
+    {
+      "id": "cookies",
+      "description": "A pack of chocolate chip cookies.",
+      "imageUrl": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb29raWVzfGVufDB8fHx8MTc2MTgzMzA4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cookies"
+    },
+    {
+      "id": "nuts",
+      "description": "A mix of premium nuts.",
+      "imageUrl": "https://images.unsplash.com/photo-1543158181-1274e5362710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtaXhlZCUyMG51dHN8ZW58MHx8fHwxNzYxOTEwNTA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mixed nuts"
+    },
+    {
+      "id": "soda",
+      "description": "A can of refreshing soda.",
+      "imageUrl": "https://images.unsplash.com/photo-1598038990523-32bcaa29f679?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzb2RhJTIwY2FufGVufDB8fHx8MTc2MTgzMzA4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soda can"
+    },
+    {
+      "id": "granola",
+      "description": "A healthy granola bar.",
+      "imageUrl": "https://images.unsplash.com/photo-1532940300-254894a99d95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxncmFub2xhJTIwYmFyfGVufDB8fHx8MTc2MTgyODAwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "granola bar"
+    },
+    {
+      "id": "pretzel",
+      "description": "Salty and crunchy pretzels.",
+      "imageUrl": "https://images.unsplash.com/photo-1509957879660-dd8846a0b43d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwcmV0emVsc3xlbnwwfHx8fDE3NjE5MTA1MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pretzels"
+    },
+    {
+      "id": "gummy_bears",
+      "description": "A handful of colorful gummy bears.",
+      "imageUrl": "https://images.unsplash.com/photo-1484980742600-93fbca072174?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z3VtbXklMjBiZWFyc3xlbnwwfHx8fDE3NjE4NTAxMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gummy bears"
+    },
+    {
+      "id": "trail_mix",
+      "description": "A bag of trail mix with nuts and dried fruit.",
+      "imageUrl": "https://images.unsplash.com/photo-1659123074163-6fb122261749?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0cmFpbCUyMG1peHxlbnwwfHx8fDE3NjE5MTA1MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "trail mix"
+    },
+    {
+      "id": "popcorn",
+      "description": "A box of classic buttered popcorn.",
+      "imageUrl": "https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwb3Bjb3JufGVufDB8fHx8MTc2MTkxMDUwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "popcorn"
+    },
+    {
+      "id": "beef_jerky",
+      "description": "A piece of savory beef jerky.",
+      "imageUrl": "https://images.unsplash.com/photo-1610753718855-6b2dadf79d27?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxiZWVmJTIwamVya3l8ZW58MHx8fHwxNzYxOTEwNTA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beef jerky"
+    }
+  ]
 }
