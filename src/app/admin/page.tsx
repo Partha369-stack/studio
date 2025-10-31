@@ -18,9 +18,9 @@ import { Store, Package, Receipt, Users, DollarSign } from 'lucide-react';
 
 export default function AdminDashboard() {
   return (
-    <>
+    <div className="flex flex-col gap-6">
       <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
-        <Card>
+        <Card className="border-gray-800 rounded-xl shadow-md hover:shadow-gray-700/50 transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
@@ -32,7 +32,7 @@ export default function AdminDashboard() {
             </p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-gray-800 rounded-xl shadow-md hover:shadow-gray-700/50 transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Machines</CardTitle>
             <Store className="h-4 w-4 text-muted-foreground" />
@@ -44,7 +44,7 @@ export default function AdminDashboard() {
             </p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-gray-800 rounded-xl shadow-md hover:shadow-gray-700/50 transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Orders</CardTitle>
             <Receipt className="h-4 w-4 text-muted-foreground" />
@@ -56,7 +56,7 @@ export default function AdminDashboard() {
             </p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-gray-800 rounded-xl shadow-md hover:shadow-gray-700/50 transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Products</CardTitle>
             <Package className="h-4 w-4 text-muted-foreground" />
@@ -69,7 +69,7 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
       </div>
-      <Card>
+      <Card className="border-gray-800 rounded-xl shadow-md">
         <CardHeader>
           <CardTitle>Recent Activity</CardTitle>
           <CardDescription>
@@ -79,7 +79,7 @@ export default function AdminDashboard() {
         <CardContent>
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="border-gray-800">
                 <TableHead>Order ID</TableHead>
                 <TableHead>Machine ID</TableHead>
                 <TableHead>Product</TableHead>
@@ -88,7 +88,7 @@ export default function AdminDashboard() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              <TableRow>
+              <TableRow className="border-gray-800">
                 <TableCell className="font-medium">#3210</TableCell>
                 <TableCell>BB-007</TableCell>
                 <TableCell>Classic Chips</TableCell>
@@ -97,7 +97,7 @@ export default function AdminDashboard() {
                 </TableCell>
                 <TableCell className="text-right">2 minutes ago</TableCell>
               </TableRow>
-              <TableRow>
+              <TableRow className="border-gray-800">
                 <TableCell className="font-medium">#3209</TableCell>
                 <TableCell>BB-002</TableCell>
                 <TableCell>Energy Drink</TableCell>
@@ -106,7 +106,7 @@ export default function AdminDashboard() {
                 </TableCell>
                 <TableCell className="text-right">5 minutes ago</TableCell>
               </TableRow>
-              <TableRow>
+              <TableRow className="border-gray-800">
                 <TableCell className="font-medium">#3208</TableCell>
                 <TableCell>BB-015</TableCell>
                 <TableCell>Chocolate Bar</TableCell>
@@ -115,7 +115,7 @@ export default function AdminDashboard() {
                 </TableCell>
                 <TableCell className="text-right">10 minutes ago</TableCell>
               </TableRow>
-               <TableRow>
+              <TableRow className="border-gray-800">
                 <TableCell className="font-medium">#3207</TableCell>
                 <TableCell>BB-007</TableCell>
                 <TableCell>Soda Can</TableCell>
@@ -124,7 +124,7 @@ export default function AdminDashboard() {
                 </TableCell>
                 <TableCell className="text-right">12 minutes ago</TableCell>
               </TableRow>
-                 <TableRow>
+              <TableRow className="border-gray-800">
                 <TableCell className="font-medium">#3206</TableCell>
                 <TableCell>BB-003</TableCell>
                 <TableCell>Cookies Pack</TableCell>
@@ -137,6 +137,6 @@ export default function AdminDashboard() {
           </Table>
         </CardContent>
       </Card>
-    </>
+    </div>
   );
 }

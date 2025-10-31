@@ -1,113 +1,98 @@
+'use client';
 import Link from 'next/link';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
 import {
   Home,
   Package,
-  Package2,
   Settings,
   Users,
   Store,
-  Receipt,
+  PanelLeft,
 } from 'lucide-react';
 import Logo from '../logo';
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarFooter,
+  SidebarTrigger,
+  useSidebar,
+} from '../ui/sidebar';
+import { AdminHeader } from './admin-header';
 
-export function AdminSidebar() {
+const menuItems = [
+  { href: '/admin', icon: Home, label: 'Dashboard' },
+  { href: '#', icon: Store, label: 'Machines' },
+  { href: '#', icon: Package, label: 'Inventory' },
+  { href: '#', icon: Users, label: 'Users' },
+];
+
+const settingsItem = { href: '#', icon: Settings, label: 'Settings' };
+
+export function AdminSidebar({ children }: { children: React.ReactNode }) {
   return (
-    <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-background sm:flex">
-      <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
-        <Link
-          href="/"
-          className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base"
-        >
-          <div className="h-10 w-10 text-white">
-            <Logo />
-          </div>
-          <span className="sr-only">Black Box</span>
-        </Link>
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Link
-                href="/admin"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
-              >
-                <Home className="h-5 w-5" />
-                <span className="sr-only">Dashboard</span>
-              </Link>
-            </TooltipTrigger>
-            <TooltipContent side="right">Dashboard</TooltipContent>
-          </Tooltip>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Link
-                href="#"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
-              >
-                <Store className="h-5 w-5" />
-                <span className="sr-only">Machines</span>
-              </Link>
-            </TooltipTrigger>
-            <TooltipContent side="right">Machines</TooltipContent>
-          </Tooltip>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Link
-                href="#"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
-              >
-                <Package className="h-5 w-5" />
-                <span className="sr-only">Inventory</span>
-              </Link>
-            </TooltipTrigger>
-            <TooltipContent side="right">Inventory</TooltipContent>
-          </Tooltip>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Link
-                href="#"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
-              >
-                <Receipt className="h-5 w-5" />
-                <span className="sr-only">Orders</span>
-              </Link>
-            </TooltipTrigger>
-            <TooltipContent side="right">Orders</TooltipContent>
-          </Tooltip>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Link
-                href="#"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
-              >
-                <Users className="h-5 w-5" />
-                <span className="sr-only">Users</span>
-              </Link>
-            </TooltipTrigger>
-            <TooltipContent side="right">Users</TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-      </nav>
-      <nav className="mt-auto flex flex-col items-center gap-4 px-2 sm:py-5">
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Link
-                href="#"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
-              >
-                <Settings className="h-5 w-5" />
-                <span className="sr-only">Settings</span>
-              </Link>
-            </TooltipTrigger>
-            <TooltipContent side="right">Settings</TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-      </nav>
-    </aside>
+    <SidebarProvider>
+      <div className="flex min-h-screen">
+        <Sidebar collapsible="icon">
+          <SidebarHeader>
+            <div
+              className="flex items-center gap-2 [&_span]:opacity-100 
+              group-data-[collapsible=icon]:w-8 
+              group-data-[collapsible=icon]:[justify-content:center] 
+              group-data-[collapsible=icon]:[&_span]:opacity-0 
+              group-data-[collapsible=icon]:[&_svg]:mr-0 
+              transition-all duration-300 ease-in-out"
+            >
+              <Logo />
+              <span className="font-headline text-lg font-bold uppercase tracking-wider text-primary">
+                Black Box
+              </span>
+            </div>
+            <SidebarTrigger className="hidden md:flex" />
+          </SidebarHeader>
+          <SidebarContent className="p-2">
+            <SidebarMenu>
+              {menuItems.map((item) => (
+                <SidebarMenuItem key={item.label}>
+                  <SidebarMenuButton
+                    href={item.href}
+                    asChild
+                    tooltip={{ children: item.label }}
+                  >
+                    <Link href={item.href}>
+                      <item.icon />
+                      <span>{item.label}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarContent>
+          <SidebarFooter className="p-2">
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  href={settingsItem.href}
+                  asChild
+                  tooltip={{ children: settingsItem.label }}
+                >
+                  <Link href={settingsItem.href}>
+                    <settingsItem.icon />
+                    <span>{settingsItem.label}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarFooter>
+        </Sidebar>
+        <div className="flex flex-1 flex-col">
+          <AdminHeader />
+          {children}
+        </div>
+      </div>
+    </SidebarProvider>
   );
 }
