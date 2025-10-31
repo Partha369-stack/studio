@@ -38,12 +38,9 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
         <Sidebar collapsible="icon">
           <SidebarHeader>
             <div
-              className="flex items-center gap-2 [&_span]:opacity-100 
-              group-data-[collapsible=icon]:w-full 
-              group-data-[collapsible=icon]:justify-center
-              group-data-[collapsible=icon]:[&_span]:opacity-0 
-              group-data-[collapsible=icon]:[&_svg]:mr-0 
-              transition-all duration-300 ease-in-out"
+              className="flex h-12 items-center justify-center gap-2 group-data-[collapsible=icon]:h-12 
+              group-data-[state=expanded]:w-full group-data-[state=expanded]:justify-start 
+              group-data-[state=expanded]:px-4"
             >
               <Logo />
             </div>
@@ -59,7 +56,9 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
                   >
                     <Link href={item.href}>
                       <item.icon />
-                      <span>{item.label}</span>
+                      <span className="group-data-[collapsible=icon]:opacity-0 transition-opacity duration-300">
+                        {item.label}
+                      </span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -76,7 +75,9 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
                 >
                   <Link href={settingsItem.href}>
                     <settingsItem.icon />
-                    <span>{settingsItem.label}</span>
+                    <span className="group-data-[collapsible=icon]:opacity-0 transition-opacity duration-300">
+                      {settingsItem.label}
+                    </span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
