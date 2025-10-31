@@ -1,26 +1,10 @@
 import { cn } from '@/lib/utils';
-import React from 'react';
-
-const BlackBoxIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    {...props}
-  >
-    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-  </svg>
-);
+import Image from 'next/image';
 
 export function Logo({ className }: { className?: string }) {
   return (
     <div className={cn('flex flex-col items-center gap-3 text-primary', className)}>
-      <BlackBoxIcon className="h-12 w-12" />
+      <Image src="/logo.png" alt="Black Box Logo" width={64} height={64} className="h-16 w-16" />
       <span className="font-headline text-5xl font-bold uppercase tracking-wider text-white">
         Black Box
       </span>
