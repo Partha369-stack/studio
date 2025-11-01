@@ -1,9 +1,7 @@
 'use server';
 
 import { NextResponse } from 'next/server';
-import { adminDB } from '@/lib/firebase/admin';
-import admin from 'firebase-admin';
-import { FieldValue } from 'firebase-admin/firestore';
+import admin from '@/lib/firebase/admin';
 
 // Helper function to generate ESP32 code
 const generateESP32Code = (machineId: string, ipAddress: string) => {
@@ -167,7 +165,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: 'Missing required fields' }, { status: 400 });
     }
 
-    const machinesRef = adminDB.collection('machines');
+    const firestoreDB = admin.firestore();
+    const rtdb = admin.database();
+
+    const machinesRef = firestoreDB.collection('machines');
     
     // Get current machine count to generate a new ID
     const snapshot = await machinesRef.get();
@@ -181,14 +182,14 @@ export async function POST(request: Request) {
       ipAddress,
       status: 'Offline', // Default status
       lastPing: 'Never',
-      createdAt: FieldValue.serverTimestamp(),
+      createdAt: admin.firestore.FieldValue.serverTimestamp(),
     };
 
     // Save the new machine to Firestore
     await machinesRef.doc(newMachineId).set(newMachine);
     
     // Also create a node in Realtime Database for commands and status
-    const rtdbRef = admin.database().ref(`machines/${newMachineId}`);
+    const rtdbRef = rtdb.ref(`machines/${newMachineId}`);
     await rtdbRef.set({
       command: "none",
       status: "offline",
@@ -214,7 +215,7 @@ export async function POST(request: Request) {
 
 export async function GET() {
   try {
-    const machinesRef = adminDB.collection('machines');
+    const machinesRef = admin.firestore().collection('machines');
     const snapshot = await machinesRef.orderBy('createdAt', 'asc').get();
 
     if (snapshot.empty) {
