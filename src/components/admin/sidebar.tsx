@@ -7,6 +7,7 @@ import {
   Users,
   Store,
   PanelLeft,
+  Wrench,
 } from 'lucide-react';
 import Logo from '../logo';
 import {
@@ -25,6 +26,7 @@ import { AdminHeader } from './admin-header';
 const menuItems = [
   { href: '/admin', icon: Home, label: 'Dashboard' },
   { href: '/admin/machines', icon: Store, label: 'Machines' },
+  { href: '/admin/setup', icon: Wrench, label: 'Machine Setup' },
   { href: '#', icon: Package, label: 'Inventory' },
   { href: '#', icon: Users, label: 'Users' },
 ];
@@ -53,8 +55,9 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     asChild
                     tooltip={{ children: item.label }}
+                    className="w-full"
                   >
-                    <Link href={item.href} className="flex items-center gap-3 w-full">
+                    <Link href={item.href} className="flex items-center gap-3">
                       <item.icon />
                       <span className="group-data-[state=collapsed]:hidden">
                         {item.label}
@@ -72,6 +75,7 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
                   href={settingsItem.href}
                   asChild
                   tooltip={{ children: settingsItem.label }}
+                   className="w-full"
                 >
                   <Link href={settingsItem.href} className="flex items-center gap-3">
                     <settingsItem.icon />
