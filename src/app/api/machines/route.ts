@@ -11,40 +11,38 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
-    
-    const rtdb = admin.database();
-    const firestoreDB = admin.firestore();
 
-    // Generate ID based on Firestore collection size
-    const machinesRef = firestoreDB.collection('machines');
-    const snapshot = await machinesRef.get();
-    const count = snapshot.size;
-    const newMachineId = `VM-${String(count + 1).padStart(3, '0')}`;
+    const machinesRef = db.ref('machines');
+    const newMachineRef = machinesRef.push();
+    const machineId = newMachineRef.key;
+
+    if (!machineId) {
+      throw new Error("Failed to generate a unique machine ID.");
+    }
 
     const machineData = {
-      id: newMachineId,
+      id: machineId,
       name,
       location,
       ipAddress,
-      createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      status: "active",
+      createdAt: admin.database.ServerValue.TIMESTAMP,
+      status: "offline",
     };
-    
-    // Save to Firestore
-    await firestoreDB.collection("machines").doc(newMachineId).set(machineData);
-    
-    // Create node in Realtime Database
-    const rtdbRef = rtdb.ref(`machines/${newMachineId}`);
-    await rtdbRef.set({
+
+    // Save machine metadata to RTDB
+    await newMachineRef.set(machineData);
+
+    // Set up the control node for the ESP32
+    await db.ref(`machine-control/${machineId}`).set({
       command: "none",
       status: "offline",
       last_ping: 0,
       last_action: 0
     });
+    
+    const esp32Code = generateESP32Code(machineId);
 
-    const esp32Code = generateESP32Code(newMachineId, ipAddress);
-
-    return NextResponse.json({ success: true, machine: machineData, esp32_code: esp32Code }, { status: 201 });
+    return NextResponse.json({ success: true, machineId: machineId, esp32_code: esp32Code }, { status: 201 });
   } catch (error: any) {
     console.error("Error creating machine:", error);
     return NextResponse.json(
@@ -54,7 +52,8 @@ export async function POST(req: Request) {
   }
 }
 
-const generateESP32Code = (machineId: string, ipAddress: string) => {
+const generateESP32Code = (machineId: string) => {
+  const databaseUrl = "https://studio-8053763752-7fcc7-default-rtdb.asia-southeast1.firebasedatabase.app/";
   return `
 // =================================================================
 // BLACK BOX - Vending Machine ESP32 Firmware (v2.0)
@@ -74,7 +73,7 @@ const generateESP32Code = (machineId: string, ipAddress: string) => {
 // --- Provide credentials ---
 #define WIFI_SSID "YOUR_WIFI_SSID"
 #define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
-#define FIREBASE_URL "https://studio-8053763752-7fcc7-default-rtdb.asia-southeast1.firebasedatabase.app/"
+#define FIREBASE_URL "${databaseUrl}"
 #define MACHINE_ID "${machineId}"
 
 // --- Firebase Objects ---
@@ -129,13 +128,13 @@ void setup() {
 
   // --- Initialize Firebase ---
   config.database_url = FIREBASE_URL;
-  config.signer.test_mode = true; // Use anonymous auth
+  config.signer.test_mode = true; // Use anonymous auth for simplicity
   
   Firebase.begin(&config, &auth);
   Firebase.reconnectWiFi(true);
 
   // --- Listen for commands ---
-  String path = String("machines/") + MACHINE_ID + "/command";
+  String path = String("machine-control/") + MACHINE_ID + "/command";
   if (!Firebase.RTDB.beginStream(&stream, path.c_str())) {
     Serial.println("------------------------------------");
     Serial.println("Can't begin stream... Reason: " + stream.errorReason());
@@ -171,9 +170,9 @@ void handleDispense() {
   digitalWrite(DISPENSE_PIN, LOW);
 
   // 2. Update status in Firebase
-  String statusPath = String("machines/") + MACHINE_ID + "/status";
-  String lastActionPath = String("machines/") + MACHINE_ID + "/last_action";
-  String commandPath = String("machines/") + MACHINE_ID + "/command";
+  String statusPath = String("machine-control/") + MACHINE_ID + "/status";
+  String lastActionPath = String("machine-control/") + MACHINE_ID + "/last_action";
+  String commandPath = String("machine-control/") + MACHINE_ID + "/command";
 
   if (Firebase.RTDB.setString(&fbdo, statusPath.c_str(), "dispensed")) {
     Serial.println("Status updated to 'dispensed'");
@@ -192,12 +191,12 @@ void handleDispense() {
 }
 
 void sendHeartbeat() {
-  String path = String("machines/") + MACHINE_ID + "/last_ping";
+  String path = String("machine-control/") + MACHINE_ID + "/last_ping";
   if(Firebase.RTDB.setTimestamp(&fbdo, path.c_str())){
     Serial.println("Heartbeat sent at " + String(millis()));
     
     // Also update status to active if it wasn't already
-    String statusPath = String("machines/") + MACHINE_ID + "/status";
+    String statusPath = String("machine-control/") + MACHINE_ID + "/status";
     Firebase.RTDB.setString(&fbdo, statusPath.c_str(), "active");
     
   } else {
