@@ -8,12 +8,6 @@
         ".write": "auth != null"
       }
     },
-    "machine-control": {
-      "$machineId": {
-        ".read": "auth != null",
-        ".write": "auth != null"
-      }
-    },
     "users": {
       "$uid": {
         ".read": "$uid === auth.uid",

@@ -179,7 +179,7 @@ export async function POST(req: Request) {
       name,
       location,
       ipAddress,
-      status: "offline", // Initial status is offline until ESP32 connects
+      status: "idle", // Initial status
       createdAt: admin.database.ServerValue.TIMESTAMP,
       command: "idle",
       last_ping: 0,

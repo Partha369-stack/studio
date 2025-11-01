@@ -15,7 +15,7 @@ export default function MachineSetupPage() {
   const [ipAddress, setIpAddress] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{ machine_id: string; esp32_code: string } | null>(null);
+  const [result, setResult] = useState<{ machineId: string; esp32Code: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const { toast } = useToast();
 
@@ -37,16 +37,12 @@ export default function MachineSetupPage() {
         body: JSON.stringify({ name, location, ipAddress }),
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to generate machine configuration.');
-      }
-
       const data = await response.json();
-      if(data.success) {
-        setResult({ machine_id: data.machine.id, esp32_code: data.esp32_code });
-      } else {
-        throw new Error(data.error || 'An unknown error occurred.');
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || 'Failed to generate machine configuration.');
       }
+      
+      setResult({ machineId: data.machineId, esp32Code: data.esp32Code });
 
     } catch (err: any) {
       setError(err.message);
@@ -61,8 +57,8 @@ export default function MachineSetupPage() {
   };
 
   const handleCopyCode = () => {
-    if (result?.esp32_code) {
-      navigator.clipboard.writeText(result.esp32_code);
+    if (result?.esp32Code) {
+      navigator.clipboard.writeText(result.esp32Code);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
       toast({
@@ -130,7 +126,7 @@ export default function MachineSetupPage() {
               <div className="mt-4 space-y-4">
                 <div className="flex items-center gap-2">
                   <p className="text-gray-400">Machine ID:</p>
-                  <span className="font-mono text-primary bg-primary/10 px-2 py-1 rounded-md">{result.machine_id}</span>
+                  <span className="font-mono text-primary bg-primary/10 px-2 py-1 rounded-md">{result.machineId}</span>
                 </div>
                 <div>
                    <div className="flex justify-between items-center mb-2">
@@ -142,7 +138,7 @@ export default function MachineSetupPage() {
                   </div>
                   <ScrollArea className="h-72 w-full rounded-md border border-gray-700">
                      <pre className="text-xs bg-black/50 p-4 rounded-md overflow-x-auto">
-                      <code className="text-white font-mono">{result.esp32_code}</code>
+                      <code className="text-white font-mono">{result.esp32Code}</code>
                     </pre>
                   </ScrollArea>
                 </div>
