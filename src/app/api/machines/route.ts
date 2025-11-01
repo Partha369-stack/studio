@@ -1,56 +1,5 @@
-import { db, admin } from "@/lib/firebase/admin";
 import { NextResponse } from "next/server";
-
-export async function POST(req: Request) {
-  try {
-    const { name, location, ipAddress } = await req.json();
-
-    if (!name || !location || !ipAddress) {
-      return NextResponse.json(
-        { success: false, error: "Missing required fields" },
-        { status: 400 }
-      );
-    }
-
-    const machinesRef = db.ref('machines');
-    const newMachineRef = machinesRef.push();
-    const machineId = newMachineRef.key;
-
-    if (!machineId) {
-      throw new Error("Failed to generate a unique machine ID.");
-    }
-
-    const machineData = {
-      id: machineId,
-      name,
-      location,
-      ipAddress,
-      createdAt: admin.database.ServerValue.TIMESTAMP,
-      status: "offline",
-    };
-
-    // Save machine metadata to RTDB
-    await newMachineRef.set(machineData);
-
-    // Set up the control node for the ESP32
-    await db.ref(`machine-control/${machineId}`).set({
-      command: "none",
-      status: "offline",
-      last_ping: 0,
-      last_action: 0
-    });
-    
-    const esp32Code = generateESP32Code(machineId);
-
-    return NextResponse.json({ success: true, machineId: machineId, esp32_code: esp32Code }, { status: 201 });
-  } catch (error: any) {
-    console.error("Error creating machine:", error);
-    return NextResponse.json(
-        { success: false, error: "Failed to generate machine configuration.", details: error.message }, 
-        { status: 500 }
-    );
-  }
-}
+import { db, admin } from "@/lib/firebase/admin";
 
 const generateESP32Code = (machineId: string) => {
   const databaseUrl = "https://studio-8053763752-7fcc7-default-rtdb.asia-southeast1.firebasedatabase.app/";
@@ -134,7 +83,7 @@ void setup() {
   Firebase.reconnectWiFi(true);
 
   // --- Listen for commands ---
-  String path = String("machine-control/") + MACHINE_ID + "/command";
+  String path = String("machines/") + MACHINE_ID + "/command";
   if (!Firebase.RTDB.beginStream(&stream, path.c_str())) {
     Serial.println("------------------------------------");
     Serial.println("Can't begin stream... Reason: " + stream.errorReason());
@@ -170,9 +119,9 @@ void handleDispense() {
   digitalWrite(DISPENSE_PIN, LOW);
 
   // 2. Update status in Firebase
-  String statusPath = String("machine-control/") + MACHINE_ID + "/status";
-  String lastActionPath = String("machine-control/") + MACHINE_ID + "/last_action";
-  String commandPath = String("machine-control/") + MACHINE_ID + "/command";
+  String statusPath = String("machines/") + MACHINE_ID + "/status";
+  String lastActionPath = String("machines/") + MACHINE_ID + "/last_action";
+  String commandPath = String("machines/") + MACHINE_ID + "/command";
 
   if (Firebase.RTDB.setString(&fbdo, statusPath.c_str(), "dispensed")) {
     Serial.println("Status updated to 'dispensed'");
@@ -185,18 +134,18 @@ void handleDispense() {
   }
 
   // 3. Reset command
-  if (Firebase.RTDB.setString(&fbdo, commandPath.c_str(), "none")) {
-    Serial.println("Command reset to 'none'");
+  if (Firebase.RTDB.setString(&fbdo, commandPath.c_str(), "idle")) {
+    Serial.println("Command reset to 'idle'");
   }
 }
 
 void sendHeartbeat() {
-  String path = String("machine-control/") + MACHINE_ID + "/last_ping";
+  String path = String("machines/") + MACHINE_ID + "/last_ping";
   if(Firebase.RTDB.setTimestamp(&fbdo, path.c_str())){
     Serial.println("Heartbeat sent at " + String(millis()));
     
     // Also update status to active if it wasn't already
-    String statusPath = String("machine-control/") + MACHINE_ID + "/status";
+    String statusPath = String("machines/") + MACHINE_ID + "/status";
     Firebase.RTDB.setString(&fbdo, statusPath.c_str(), "active");
     
   } else {
@@ -204,4 +153,58 @@ void sendHeartbeat() {
   }
 }
 `;
+};
+
+export async function POST(req: Request) {
+  try {
+    const { name, location, ipAddress } = await req.json();
+
+    if (!name || !location || !ipAddress) {
+      return NextResponse.json(
+        { success: false, error: "Missing required fields" },
+        { status: 400 }
+      );
+    }
+
+    const machinesRef = db.ref("machines");
+    const newMachineRef = machinesRef.push();
+    const machineId = newMachineRef.key;
+
+    if (!machineId) {
+      throw new Error("Failed to generate a unique machine ID from Firebase.");
+    }
+
+    const machineData = {
+      id: machineId,
+      name,
+      location,
+      ipAddress,
+      status: "offline", // Initial status is offline until ESP32 connects
+      createdAt: admin.database.ServerValue.TIMESTAMP,
+      command: "idle",
+      last_ping: 0,
+      last_action: 0
+    };
+
+    await newMachineRef.set(machineData);
+
+    const esp32Code = generateESP32Code(machineId);
+
+    return NextResponse.json({
+      success: true,
+      machineId: machineId,
+      esp32Code: esp32Code,
+    }, { status: 201 });
+
+  } catch (error: any) {
+    console.error("Error creating machine:", error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Failed to generate machine configuration.",
+        details: error.message,
+      },
+      { status: 500 }
+    );
+  }
 }
