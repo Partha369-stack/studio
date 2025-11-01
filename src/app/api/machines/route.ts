@@ -2,6 +2,7 @@
 
 import { NextResponse } from 'next/server';
 import { adminDB } from '@/lib/firebase/admin';
+import admin from 'firebase-admin';
 import { FieldValue } from 'firebase-admin/firestore';
 
 // Helper function to generate ESP32 code
