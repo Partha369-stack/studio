@@ -1,18 +1,22 @@
 import { db, admin } from "@/lib/firebase/admin";
+import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   try {
     const { name, location, ipAddress } = await req.json();
 
     if (!name || !location || !ipAddress) {
-      return new Response("Missing required fields", { status: 400 });
+      return NextResponse.json(
+        { success: false, error: "Missing required fields" },
+        { status: 400 }
+      );
     }
     
-    const firestoreDB = admin.firestore();
     const rtdb = admin.database();
+    const firestoreDB = admin.firestore();
 
+    // Generate ID based on Firestore collection size
     const machinesRef = firestoreDB.collection('machines');
-    
     const snapshot = await machinesRef.get();
     const count = snapshot.size;
     const newMachineId = `VM-${String(count + 1).padStart(3, '0')}`;
@@ -25,9 +29,11 @@ export async function POST(req: Request) {
       createdAt: admin.firestore.FieldValue.serverTimestamp(),
       status: "active",
     };
-
+    
+    // Save to Firestore
     await firestoreDB.collection("machines").doc(newMachineId).set(machineData);
     
+    // Create node in Realtime Database
     const rtdbRef = rtdb.ref(`machines/${newMachineId}`);
     await rtdbRef.set({
       command: "none",
@@ -38,10 +44,13 @@ export async function POST(req: Request) {
 
     const esp32Code = generateESP32Code(newMachineId, ipAddress);
 
-    return Response.json({ success: true, machine: machineData, esp32_code: esp32Code });
-  } catch (error) {
+    return NextResponse.json({ success: true, machine: machineData, esp32_code: esp32Code }, { status: 201 });
+  } catch (error: any) {
     console.error("Error creating machine:", error);
-    return new Response("Failed to generate machine configuration.", { status: 500 });
+    return NextResponse.json(
+        { success: false, error: "Failed to generate machine configuration.", details: error.message }, 
+        { status: 500 }
+    );
   }
 }
 
