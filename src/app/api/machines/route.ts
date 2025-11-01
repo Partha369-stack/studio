@@ -1,9 +1,50 @@
-'use server';
+import { db, admin } from "@/lib/firebase/admin";
 
-import { NextResponse } from 'next/server';
-import admin from '@/lib/firebase/admin';
+export async function POST(req: Request) {
+  try {
+    const { name, location, ipAddress } = await req.json();
 
-// Helper function to generate ESP32 code
+    if (!name || !location || !ipAddress) {
+      return new Response("Missing required fields", { status: 400 });
+    }
+    
+    const firestoreDB = admin.firestore();
+    const rtdb = admin.database();
+
+    const machinesRef = firestoreDB.collection('machines');
+    
+    const snapshot = await machinesRef.get();
+    const count = snapshot.size;
+    const newMachineId = `VM-${String(count + 1).padStart(3, '0')}`;
+
+    const machineData = {
+      id: newMachineId,
+      name,
+      location,
+      ipAddress,
+      createdAt: admin.firestore.FieldValue.serverTimestamp(),
+      status: "active",
+    };
+
+    await firestoreDB.collection("machines").doc(newMachineId).set(machineData);
+    
+    const rtdbRef = rtdb.ref(`machines/${newMachineId}`);
+    await rtdbRef.set({
+      command: "none",
+      status: "offline",
+      last_ping: 0,
+      last_action: 0
+    });
+
+    const esp32Code = generateESP32Code(newMachineId, ipAddress);
+
+    return Response.json({ success: true, machine: machineData, esp32_code: esp32Code });
+  } catch (error) {
+    console.error("Error creating machine:", error);
+    return new Response("Failed to generate machine configuration.", { status: 500 });
+  }
+}
+
 const generateESP32Code = (machineId: string, ipAddress: string) => {
   return `
 // =================================================================
@@ -155,81 +196,4 @@ void sendHeartbeat() {
   }
 }
 `;
-};
-
-export async function POST(request: Request) {
-  try {
-    const { name, location, ipAddress } = await request.json();
-
-    if (!name || !location || !ipAddress) {
-      return NextResponse.json({ success: false, error: 'Missing required fields' }, { status: 400 });
-    }
-
-    const firestoreDB = admin.firestore();
-    const rtdb = admin.database();
-
-    const machinesRef = firestoreDB.collection('machines');
-    
-    // Get current machine count to generate a new ID
-    const snapshot = await machinesRef.get();
-    const count = snapshot.size;
-    const newMachineId = `VM-${String(count + 1).padStart(3, '0')}`;
-
-    const newMachine = {
-      id: newMachineId,
-      name,
-      location,
-      ipAddress,
-      status: 'Offline', // Default status
-      lastPing: 'Never',
-      createdAt: admin.firestore.FieldValue.serverTimestamp(),
-    };
-
-    // Save the new machine to Firestore
-    await machinesRef.doc(newMachineId).set(newMachine);
-    
-    // Also create a node in Realtime Database for commands and status
-    const rtdbRef = rtdb.ref(`machines/${newMachineId}`);
-    await rtdbRef.set({
-      command: "none",
-      status: "offline",
-      last_ping: 0,
-      last_action: 0
-    });
-
-
-    // Generate the ESP32 code
-    const esp32Code = generateESP32Code(newMachineId, ipAddress);
-
-    return NextResponse.json({
-      success: true,
-      machine: newMachine,
-      esp32_code: esp32Code,
-    });
-
-  } catch (error: any) {
-    console.error('Error adding machine:', error);
-    return NextResponse.json({ success: false, error: 'Failed to add machine' }, { status: 500 });
-  }
-}
-
-export async function GET() {
-  try {
-    const machinesRef = admin.firestore().collection('machines');
-    const snapshot = await machinesRef.orderBy('createdAt', 'asc').get();
-
-    if (snapshot.empty) {
-      return NextResponse.json({ success: true, machines: [] });
-    }
-
-    const machines: any[] = [];
-    snapshot.forEach(doc => {
-      machines.push({ id: doc.id, ...doc.data() });
-    });
-
-    return NextResponse.json({ success: true, machines });
-  } catch (error: any) {
-    console.error('Error fetching machines:', error);
-    return NextResponse.json({ success: false, error: 'Failed to fetch machines' }, { status: 500 });
-  }
 }
