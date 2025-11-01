@@ -2,11 +2,7 @@
   "rules": {
     "machines": {
       ".read": "auth != null",
-      ".write": "auth != null",
-      "$machineId": {
-        ".read": "auth != null",
-        ".write": "auth != null"
-      }
+      ".write": "auth != null"
     },
     "users": {
       "$uid": {
