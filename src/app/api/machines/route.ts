@@ -24,7 +24,7 @@ const generateESP32Code = (machineId: string, ipAddress: string) => {
 // --- Provide credentials ---
 #define WIFI_SSID "YOUR_WIFI_SSID"
 #define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
-#define FIREBASE_URL "https://studio-8053763752-81ec5-default-rtdb.asia-southeast1.firebasedatabase.app/"
+#define FIREBASE_URL "https://studio-8053763752-7fcc7-default-rtdb.asia-southeast1.firebasedatabase.app/"
 #define MACHINE_ID "${machineId}"
 
 // --- Firebase Objects ---

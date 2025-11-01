@@ -103,7 +103,7 @@ service cloud.firestore {
     }
     
     match /machines/{machineId} {
-      allow read, write: if true; // Allows read and write access to the machines collection. In a production environment, you should restrict this to authenticated admin users.
+      allow read, write: if true;
     }
 
     /**
